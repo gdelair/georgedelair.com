@@ -1,5 +1,6 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import { write } from './font.js';
+import { run } from './arcade.js';
 
 // Matches --screen in studio.css so the camera can land inside the page.
 const phosphor = '#141127';
@@ -104,6 +105,7 @@ export function makeDisplay() {
     if (view.mode === 'face') face(view, night);
     if (view.mode === 'mail') envelope(view, night);
     if (view.mode === 'lines') lines(view, night);
+    if (view.mode === 'run') run(c, view, night);
     if (view.mode === 'spark') {
       // The tube warms up: a dot becomes a line, then opens into a picture.
       const wide = Math.min(1, view.at * 2), tall = Math.max(0, view.at * 2 - 1);

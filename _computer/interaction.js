@@ -1,5 +1,7 @@
 import { build } from './engine.js';
 import { makeTerminal } from './terminal.js';
+import { makeRunner } from './runner.js';
+import { printable } from './font.js';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -333,5 +335,126 @@ export function mountMail(container) {
   }, { passive: true });
   addEventListener('themechange', wake);
   new ResizeObserver(measure).observe(container);
+  measure();
+}
+
+// The computer on 404.html, where a lost page runs home across the screen.
+// `onChange` hears about each start and finish.
+export function mountLost(stage, { onChange }) {
+  const canvas = stage.querySelector('canvas');
+  const container = stage.querySelector('.computer');
+  const pad = container.querySelector('.pad');
+  const play = stage.querySelector('.play-game');
+  const scene = build(canvas);
+  const game = makeRunner();
+  const space = scene.keys.find(key => key.code === 'Space');
+  const touch = matchMedia('(pointer: coarse)');
+  const state = { angle: .3, tilt: 0, night: isNight() ? 1 : 0, zoom: 0, picture: { mode: 'off' } };
+  let aimX = 0, aimY = 0, phase = game.phase, spaced = false, box;
+
+  // First, the computer looks for the address that was asked for.
+  let address = location.pathname;
+  try { address = decodeURI(address); } catch {}
+  address = [...address.toUpperCase()].map(letter => printable(letter) ? letter : '-').join('');
+  if (address.length > 19) address = address.slice(0, 16) + '...';
+  const search = ['> OPEN', address, '', 'LOOKING........', '', 'UH-OH. IT RAN!'];
+  const shownAt = [260, 420, 800, 800, 1500, 1500], searched = 2700;
+  let booted = reduced.matches ? -Infinity : performance.now() + 250;
+
+  const { wake, later, awake } = loop(canvas, draw, ({ lost }) => {
+    stage.classList.toggle('ready', !lost);
+    pad.hidden = play.hidden = lost;
+  });
+
+  function screenPicture(now) {
+    const age = now - booted;
+    if (age < 0) { later(-age); return { mode: 'off' }; }
+    if (age < 260) { later(0); return { mode: 'spark', at: Math.round(age / 20) / 13 }; }
+    if (age < searched) {
+      later(60);
+      return { mode: 'lines', rows: search.slice(0, shownAt.filter(at => age >= at).length), cursor: true };
+    }
+    return { ...game.view(), touch: touch.matches };
+  }
+
+  function draw(step, now) {
+    game.advance(step / 1000);
+    if (phase !== game.phase) {
+      phase = game.phase;
+      stage.classList.add('close-up');
+      stage.classList.toggle('playing', phase === 'run');
+      onChange(phase, game);
+    }
+    const playing = phase !== 'ready', still = reduced.matches;
+    const ease = still ? 1 : 1 - Math.exp(-step / 92);
+    const night = isNight() ? 1 : 0;
+    const angle = .3 + (still || playing ? 0 : aimX * .11), tilt = still || playing ? 0 : aimY * .43;
+    const zoom = playing ? .36 : 0;
+    state.angle += (angle - state.angle) * ease;
+    state.tilt += (tilt - state.tilt) * ease;
+    state.zoom += (zoom - state.zoom) * (still ? 1 : 1 - Math.exp(-step / 160));
+    if (Math.abs(zoom - state.zoom) < .0006) state.zoom = zoom;
+    state.night += (night - state.night) * (still ? 1 : 1 - Math.exp(-step / 190));
+    if (Math.abs(night - state.night) < .004) state.night = night;
+    state.picture = screenPicture(now);
+    const typing = scene.settle(1 - Math.exp(-step / 26));
+    scene.render(state, box, box);
+    // Keep the clock going after a finish, for the walk home and the retry delay.
+    if (phase === 'run' || (playing && game.sinceChange < 2.4) || typing || state.zoom !== zoom ||
+        state.night !== night || Math.abs(state.angle - angle) + Math.abs(state.tilt - tilt) > .002) wake();
+  }
+
+  function press() {
+    if (!awake()) return;
+    booted = -Infinity;
+    game.press();
+    space.held = true;
+    setTimeout(() => { space.held = false; wake(); }, 110);
+    wake();
+  }
+  // Jump as soon as a finger lands. Starting waits for a full tap, so that a
+  // swipe down the page doesn't set the game off.
+  pad.addEventListener('pointerdown', event => {
+    if (event.button === 0 && game.phase === 'run') press();
+  });
+  for (const button of [pad, play]) {
+    button.addEventListener('click', event => {
+      // The space bar was already handled when it went down.
+      if (spaced || (event.detail && button === pad && game.phase === 'run')) return;
+      press();
+      if (button === play) container.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !awake()) return;
+    if (![document.body, pad, play].includes(event.target)) return;
+    if (event.code !== 'Space' && !(event.code === 'ArrowUp' && game.phase === 'run')) return;
+    event.preventDefault();
+    if (event.code === 'Space') spaced = true;
+    if (!event.repeat) press();
+  });
+  addEventListener('keyup', () => setTimeout(() => { spaced = false; }));
+
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !awake()) return;
+    const b = container.getBoundingClientRect();
+    aimX = clamp((event.clientX - b.left - b.width * .53) / (b.width * .48), -1, 1);
+    aimY = clamp((event.clientY - b.top - b.height * .38) / (b.height * .48), -1, 1);
+    wake();
+  }, { passive: true });
+  stage.addEventListener('pointerleave', () => { aimX = aimY = 0; wake(); });
+
+  function measure() {
+    const outer = stage.getBoundingClientRect(), inner = container.getBoundingClientRect();
+    if (!outer.width) return;
+    box = { x: inner.left - outer.left, y: inner.top - outer.top, width: inner.width, height: inner.height };
+    scene.resize(outer.width, outer.height, density(outer.width, outer.height));
+    scene.render(state, box, box);
+    wake();
+  }
+  addEventListener('themechange', wake);
+  addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(container);
+  document.fonts?.ready.then(measure);
   measure();
 }

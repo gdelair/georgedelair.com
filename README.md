@@ -24,7 +24,8 @@ Open [the preview](http://127.0.0.1:8000/). Keep the terminal open while reviewi
 - The portrait is `assets/images/george-delair.jpg`. Notes in `home.css` explain how to remove its tint for a new photo.
 - `blog/` holds the notes index and permanent article paths. The PomBar policy lives at `privacy-policy/pombar.html`.
 - Booking and email live in the homepage’s contact section. Google Calendar opens only when a visitor selects “Find a time.” `meet/index.html` redirects old links there.
-- `assets/fonts/` contains the Latin subsets of Space Grotesk and IBM Plex Mono from Fontsource and their SIL Open Font Licenses. `og-image.png` is the 1200 × 630 social preview.
+- `assets/fonts/` contains the Latin subsets of Space Grotesk and IBM Plex Mono from Fontsource and their SIL Open Font Licenses. `og-image.png` is the 1200 × 630 social preview. Its artwork is `_computer/share-image.html`. To change it, edit that page, open it in the local preview and save a 1200 × 630 screenshot over `og-image.png`.
+- `404.html` appears at any address that doesn’t exist. Visitors can help the missing page jump over cookies on the computer’s screen. Its links and files all start with `/` because it can appear at any depth.
 
 ## Editing the computer
 
@@ -36,9 +37,9 @@ npm install
 npm run build
 ```
 
-`terminal.js` holds the startup text and the words the computer understands: HELP, HI, APPS, WORK, DEMO, CALL, DAY and NIGHT. What visitors type is not stored or sent.
+`runner.js` holds the rules of the game on the 404 page, including its speed and length, and `arcade.js` holds its pixel art and messages. `terminal.js` holds the startup text and the words the computer understands: HELP, HI, APPS, WORK, DEMO, CALL, DAY and NIGHT. What visitors type is not stored or sent.
 
-Commit the rebuilt bundle alongside the source. The Three.js license is in `assets/three-LICENSE.txt`. When changing the model, camera or composition, also update the CSS fallback link over the screen, the social preview, and the four WebP renders. For the renders, run `npx esbuild posters.js --bundle --format=esm --outfile=../assets/posters.js` in `_computer`, open the local preview, and paste this in the browser console:
+Commit the rebuilt bundle alongside the source. The Three.js license is in `assets/three-LICENSE.txt`. When changing the model, camera or composition, also update the CSS fallback link over the screen, the social preview, and the six WebP renders. For the renders, run `npx esbuild posters.js --bundle --format=esm --outfile=../assets/posters.js` in `_computer`, open the local preview, and paste this in the browser console:
 
 ```js
 const { posters } = await import('/assets/posters.js');
@@ -52,6 +53,8 @@ Move the downloads into `assets/images/` and delete `assets/posters.js`.
 ## Review
 
 Check keyboard navigation, the mobile menu, the computer’s screen link, day and night on every page, typing on the computer, the animation toggle, app demos, the automation example, and the booking link. Drag or use the arrow keys to rotate the computer. The DEMO command opens the bike shop. Pausing the computer or enabling reduced motion skips the fly-through. With JavaScript or WebGL blocked the computer image and screen link, site navigation, consulting questions, product links and contact options remain available.
+
+Open an address that doesn’t exist to check the 404 page. Python’s preview server doesn’t use it, so open `/404.html` locally. Play with the space bar, by tapping the computer, and with the button. Reach 404 to see the page get home.
 
 In the bike shop, try a repair, order and billing question. Each should go to a different person. Check that the draft matches the shop record, including the order number or the billing discrepancy. Edit a draft, choose “Skip 2 days” and check that the reminder goes to the staff member and your edit is intact. Approve it and verify the exact reply. Approve a second request immediately to see the two-day reminder canceled.
 

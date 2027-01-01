@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <!-- The artwork for /og-image.png. See "Share image" in README.md. -->
+  <meta charset="utf-8">
+  <title>Share image</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
+  <style>
+    body { width: 1200px; height: 630px; overflow: hidden; }
+    .stage { min-height: 0; height: 630px; padding: 0; display: block; }
+    .stage::before { background-size: 620px auto; background-position: 40px 0; }
+    .light { transform: none; }
+    .light::before, .light::after { width: 1010px; height: 690px; left: 320px; top: -20px; }
+    .light::before { opacity: 1; }
+    .brand, .words, .site, .art { position: absolute; }
+    .brand { left: 66px; top: 52px; padding: 0; }
+    .words { left: 66px; top: 178px; z-index: 1; }
+    .greeting { font-size: 29px; gap: 13px; }
+    .greeting svg { animation: none; }
+    h1 { font-size: 86px; margin: 10px 0 10px -4px; white-space: nowrap; }
+    .role { font-size: 27px; }
+    .intro { font-size: 24px; line-height: 1.5; margin: 22px 0 0; max-width: none; }
+    .site { left: 66px; bottom: 50px; font: 500 21px/1 var(--mono); color: var(--cream); }
+    .art { width: 686px; left: 520px; top: 42px; }
+  </style>
+</head>
+<body class="home">
+<div class="workstation">
+  <div class="stage">
+    <div class="light"></div>
+    <img class="art" src="/assets/images/computer-night.webp" alt="">
+    <span class="brand"><img src="/assets/mark.svg" width="74" height="37" alt=""></span>
+    <div class="words">
+      <p class="greeting">
+        <svg width="34" height="34" viewBox="0 0 20 20" shape-rendering="crispEdges">
+          <path fill="#ffc778" d="M3 6h2v2h2v-2H6V4H5V2h2v1h1v2h1v1h1V4H9V2h2v1h1v2h1v1h1V4h2v2h1v2h1v6h-1v2h-2v2H9v-1H7v-1H5v-1H3v-2H1v-2h3v1h1v-2H4V8H3Z"/>
+          <path fill="#ff895e" d="M5 12h2v2H5zm4-2h2v1H9v2H8v-2h1zm8-2h1v6h-1v2h-2v2H9v-1h5v-2h2v-3h1z"/>
+          <path fill="#ffe9ab" d="M6 2h1v1H6zm4 0h1v1h-1zm5 2h1v1h-1zM3 6h2v1H3zm-2 5h3v1H1z"/>
+          <path fill="#fff7e9" d="M1 3h1v2H1zM2 2h1v1H2zm1-1h1v1H3zm15 14h1v2h-1zm-1 2h1v1h-1zm-2 1h2v1h-2z"/>
+        </svg>
+        Hey, I’m
+      </p>
+      <h1>George DeLair<span>.</span></h1>
+      <p class="role">Technology Manager <span>&amp;</span> Indie Developer</p>
+      <p class="intro"><strong>Fractional CTO support</strong><br>for small businesses</p>
+    </div>
+    <p class="site">georgedelair.com</p>
+  </div>
+</div>
+</body>
+</html>

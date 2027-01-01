@@ -3,8 +3,10 @@ import { build } from './engine.js';
 
 export async function posters(save) {
   for (const night of [0, 1]) {
+    const lost = { mode: 'run', phase: 'ready', still: true, y: 0, legs: 0, scroll: 0, things: [], home: 0 };
     for (const [name, width, angle, picture] of [
-      ['computer', 1428, .49, { mode: 'face' }], ['mail', 1190, -.52, { mode: 'mail' }]
+      ['computer', 1428, .49, { mode: 'face' }], ['mail', 1190, -.52, { mode: 'mail' }],
+      ['lost', 1428, .3, lost]
     ]) {
       const canvas = document.createElement('canvas');
       const height = Math.round(width / 1.19), box = { x: 0, y: 0, width, height };
