@@ -13,6 +13,10 @@ function density(width, height) {
   return Math.min(devicePixelRatio, 2, Math.sqrt(4.2e6 / (width * height)));
 }
 
+// A click or tap leaves its target focused, and the next key press would then
+// outline it. Let go after a pointer, and keep the outline for the Tab key.
+const letGo = event => { if (event.detail) document.activeElement?.blur(); };
+
 // Draws only when something changed and the canvas can be seen.
 function loop(canvas, draw, onChange) {
   let frame = 0, last = 0, timer, visible = false, lost = false;
@@ -210,6 +214,7 @@ export function mount(stage, { setCinema }) {
   addEventListener('pointercancel', release);
   link.addEventListener('click', event => { if (dragged && event.detail) event.preventDefault(); });
   link.addEventListener('dragstart', event => event.preventDefault());
+  container.addEventListener('click', letGo);
   dial.addEventListener('click', event => {
     if (dragged) return;
     const bounds = canvas.getBoundingClientRect();
@@ -451,6 +456,7 @@ export function mountLost(stage, { onChange }) {
   });
   for (const button of [pad, play]) {
     button.addEventListener('click', event => {
+      letGo(event);
       // The space bar was already handled when it went down.
       if (spaced || (event.detail && button === pad && game.phase === 'run')) return;
       press();
