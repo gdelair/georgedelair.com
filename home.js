@@ -18,13 +18,13 @@
 
   // Reserve the scroll distance before the model loads. The pause control,
   // motion preference and WebGL fallback all use the same layout switch.
-  const studio = hero.nextElementSibling;
-  const heading = studio.querySelector('.studio-head');
+  const screenPanel = hero.nextElementSibling;
+  const heading = screenPanel.querySelector('#consulting-title');
   function reveal() {
     if (!hero.classList.contains('cinema')) return;
-    const show = Math.max(0, Math.min(1, -studio.getBoundingClientRect().top / (innerHeight * .15)));
-    studio.style.setProperty('--show', show.toFixed(3));
-    studio.classList.toggle('waiting', show < .5);
+    const show = Math.max(0, Math.min(1, -screenPanel.getBoundingClientRect().top / (innerHeight * .15)));
+    screenPanel.style.setProperty('--show', show.toFixed(3));
+    screenPanel.classList.toggle('waiting', show < .5);
   }
   function setCinema(enabled) {
     if (hero.classList.contains('cinema') === enabled) return;
@@ -33,8 +33,8 @@
     const reading = scrollY > 0 && before < innerHeight;
     hero.classList.toggle('cinema', enabled);
     if (!enabled) {
-      studio.style.removeProperty('--show');
-      studio.classList.remove('waiting');
+      screenPanel.style.removeProperty('--show');
+      screenPanel.classList.remove('waiting');
       stage.classList.remove('flying');
       stage.style.removeProperty('--zoom');
     }
@@ -43,14 +43,15 @@
     }
     reveal();
   }
-  setCinema(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  setCinema(!motionPreference.matches);
   addEventListener('scroll', reveal, { passive: true });
   addEventListener('resize', reveal);
-  studio.addEventListener('focusin', () => {
-    if (studio.classList.contains('waiting')) studio.scrollIntoView({ behavior: 'instant' });
+  screenPanel.addEventListener('focusin', () => {
+    if (screenPanel.classList.contains('waiting')) screenPanel.scrollIntoView({ behavior: 'instant' });
   });
   import('/assets/computer.js')
-    .then(({ mount }) => mount(stage, { setCinema }))
+    .then(({ mount }) => mount(stage, { setCinema, motionPreference }))
     .catch(() => {
       hero.classList.remove('ready');
       setCinema(false);

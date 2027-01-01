@@ -52,7 +52,7 @@ function loop(canvas, draw, onChange) {
   return { wake, later, awake };
 }
 
-export function mount(stage, { setCinema }) {
+export function mount(stage, { setCinema, motionPreference }) {
   const hero = stage.closest('.workstation');
   const canvas = stage.querySelector('canvas');
   const container = stage.querySelector('.computer');
@@ -88,7 +88,7 @@ export function mount(stage, { setCinema }) {
   function screenPicture(now, still) {
     if (state.zoom > .2) {
       const enter = entering();
-      const text = '> OPEN APPS';
+      const text = '> OPEN WORK';
       return { mode: 'lines', rows: [text.slice(0, 2 + Math.round(clamp(enter * 2.4, 0, 1) * 9))], cursor: true };
     }
     const [picture, next] = terminal.view(now);
@@ -172,7 +172,7 @@ export function mount(stage, { setCinema }) {
       return;
     }
     const begin = Math.max(0, stage.offsetHeight - innerHeight) + hero.offsetTop;
-    // The glass has gone dark by about .68, as the studio's bar reaches the top.
+    // The glass has gone dark by about .68, as the screen reaches the top.
     const arrive = hero.nextElementSibling.offsetTop - begin;
     progress = arrive > 0 ? clamp((scrollY - begin) / arrive * .68, 0, 1) : 0;
     wake();
@@ -290,8 +290,10 @@ export function mount(stage, { setCinema }) {
     if (paused) terminal.skip();
     sync();
   });
-  reduced.addEventListener('change', () => {
-    paused = reduced.matches;
+  // Use the page's original query for changes. Reading a query on every
+  // animation frame can swallow its change event in Chromium.
+  motionPreference.addEventListener('change', event => {
+    paused = event.matches;
     if (paused) terminal.skip();
     sync();
   });
