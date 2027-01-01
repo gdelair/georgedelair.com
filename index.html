@@ -1,325 +1,437 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="George DeLair — privacy-first indie developer. I build apps and tools that respect your data, your time, and your attention." />
-    <title>George DeLair | Privacy-First Indie Developer</title>
-    <link rel="canonical" href="https://georgedelair.com/">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://georgedelair.com/">
-    <meta property="og:title" content="George DeLair | Privacy-First Indie Developer">
-    <meta property="og:description"
-        content="George DeLair — privacy-first indie developer. I build apps and tools that respect your data, your time, and your attention.">
-    <meta property="og:image" content="https://georgedelair.com/og-image.png">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="George DeLair | Privacy-First Indie Developer">
-    <meta name="twitter:description"
-        content="Privacy-first indie developer building apps that respect your data, your time, and your attention.">
-    <meta name="twitter:image" content="https://georgedelair.com/og-image.png">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "George DeLair",
-      "url": "https://georgedelair.com",
-      "jobTitle": "Privacy-First Indie Developer",
-      "description": "Privacy-first indie developer building apps and tools that respect your data, your time, and your attention.",
-      "email": "hello@georgedelair.com",
-      "sameAs": [
-        "https://github.com/gdelair",
-        "https://theforkiverse.com/@georgedelair",
-        "https://www.instagram.com/georgedelair/",
-        "https://www.threads.net/@georgedelair",
-        "https://www.youtube.com/@GeorgeDeLair",
-        "https://www.linkedin.com/in/gdelair/"
-      ],
-      "knowsAbout": ["Privacy-First Software", "iOS Development", "macOS Development", "Web Development", "Automation"]
-    }
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FT2CND9M50"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-FT2CND9M50');
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b20">
+  <title>George DeLair | Technology Manager &amp; Indie Developer</title>
+  <meta name="description" content="George DeLair helps small businesses with fractional CTO leadership, process automation, custom internal apps and privacy-first AI. Based in California.">
+  <link rel="canonical" href="https://georgedelair.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://georgedelair.com/">
+  <meta property="og:title" content="George DeLair | Technology Manager &amp; Indie Developer">
+  <meta property="og:description" content="Fractional CTO leadership, automation and software for small businesses. Independent apps that respect your privacy.">
+  <meta property="og:image" content="https://georgedelair.com/og-image.png">
+  <meta property="og:image:alt" content="George DeLair, Technology Manager and Indie Developer. A smiling retro computer with a GD badge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="George DeLair | Technology Manager &amp; Indie Developer">
+  <meta name="twitter:description" content="Technology leadership for small businesses, automation and privacy-first software.">
+  <meta name="twitter:image" content="https://georgedelair.com/og-image.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/flow.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "George DeLair",
+    "url": "https://georgedelair.com/",
+    "jobTitle": "Technology Manager",
+    "email": "hello@georgedelair.com",
+    "image": "https://georgedelair.com/assets/images/george-delair.jpg",
+    "description": "Independent web developer and automation consultant offering fractional CTO leadership to small businesses.",
+    "sameAs": [
+      "https://github.com/gdelair", "https://theforkiverse.com/@georgedelair",
+      "https://www.instagram.com/georgedelair/", "https://www.threads.net/@georgedelair",
+      "https://www.youtube.com/@GeorgeDeLair", "https://www.linkedin.com/in/gdelair/"
+    ],
+    "knowsAbout": ["Technology Management", "Web Development", "iOS Development", "macOS Development", "Business Automation", "Data Privacy", "Systems Integration"]
+  }
+  </script>
+  <script src="/nav.js" defer></script>
+  <script src="/home.js" defer></script>
+  <script src="/mail.js" defer></script>
+  <script src="/studio.js" type="module"></script>
+  <script src="/flow.js" defer></script>
 </head>
-
-<body>
-    <!-- Masthead -->
-    <header class="masthead">
-        <div class="container masthead-inner">
-            <a class="brand" href="/">George DeLair</a>
-
-            <nav class="nav" aria-label="Primary navigation">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#work" class="nav-link">Apps</a>
-                <a href="#services" class="nav-link">Hire Me</a>
-                <a href="/blog/" class="nav-link">Blog</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                <a href="https://experiments.georgedelair.com/" class="nav-link-subtle" target="_blank"
-                    rel="noopener noreferrer">Experiments</a>
-            </nav>
+<body id="top" class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="George DeLair home"><img src="/assets/mark.svg" width="58" height="29" alt=""></a>
+    <nav class="main-nav" id="navigation" aria-label="Main">
+      <a href="/#services">Consulting</a>
+      <a href="/#work">Indie apps</a>
+      <a href="/#about">About</a>
+      <a href="/blog/">Notes</a>
+    </nav>
+    <a class="chat" href="/#contact">Let’s talk <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" hidden><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<div class="workstation">
+<div class="stage">
+  <div class="light" aria-hidden="true"></div>
+  <div class="wrap scene">
+    <div class="introduction">
+      <p class="greeting">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 20 20" shape-rendering="crispEdges">
+          <path fill="#ffc778" d="M3 6h2v2h2v-2H6V4H5V2h2v1h1v2h1v1h1V4H9V2h2v1h1v2h1v1h1V4h2v2h1v2h1v6h-1v2h-2v2H9v-1H7v-1H5v-1H3v-2H1v-2h3v1h1v-2H4V8H3Z"/>
+          <path fill="#ff895e" d="M5 12h2v2H5zm4-2h2v1H9v2H8v-2h1zm8-2h1v6h-1v2h-2v2H9v-1h5v-2h2v-3h1z"/>
+          <path fill="#ffe9ab" d="M6 2h1v1H6zm4 0h1v1h-1zm5 2h1v1h-1zM3 6h2v1H3zm-2 5h3v1H1z"/>
+          <path fill="#fff7e9" d="M1 3h1v2H1zM2 2h1v1H2zm1-1h1v1H3zm15 14h1v2h-1zm-1 2h1v1h-1zm-2 1h2v1h-2z"/>
+        </svg>
+        Hey, I’m
+      </p>
+      <h1>George DeLair<span>.</span></h1>
+      <p class="role">Technology Manager <span>&amp;</span> Indie Developer</p>
+      <p class="intro">I offer <strong>fractional CTO support</strong> for small businesses. We’ll figure out what to buy, build, or automate.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Book a call <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a class="btn secondary" href="#services">How I can help <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </div>
+      <a class="demo-link" href="#flow" hidden>
+        <svg width="30" height="20" viewBox="0 0 30 20" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M3 8h6v1h2v2h1v6h-1v2H9v1H3v-1H1v-2H0v-6h1V9h2zm1 2v1H3v1H2v4h1v1h1v1h4v-1h1v-1h1v-4H9v-1H8v-1zm17-2h6v1h2v2h1v6h-1v2h-2v1h-6v-1h-2v-2h-1v-6h1V9h2zm1 2v1h-1v1h-1v4h1v1h1v1h4v-1h1v-1h1v-4h-1v-1h-1v-1z"/>
+          <path fill="var(--peach)" d="M5 13h1v-2h1V9h1V7h1V4h2v1h8V2h2v3h1v3h1v2h1v2h1v3h-2v-2h-1v-2h-1V9h-1V8h-1v2h-1v2h-1v2h-1v1H5zm3 0h5v-2h-1V9h-1V8h-1v2H9v2H8zm5-6v2h1v2h1v1h1v-2h1V8h1V7z" fill-rule="evenodd"/>
+          <path fill="currentColor" d="M7 3h6v2H7zm11-3h6v2h-6zm-5 13h3v3h-3z"/>
+        </svg>
+        Try the automation demo
+      </a>
+    </div>
+    <div class="computer">
+      <div class="poster" role="img" aria-label="A smiling retro computer with a GD badge, keyboard and mouse"></div>
+      <div class="dial" hidden role="slider" tabindex="0" aria-label="Rotate the computer" aria-valuemin="-55" aria-valuemax="55" aria-valuenow="28"></div>
+      <a class="machine-link" href="#work" draggable="false"><span>Look inside ↓</span></a>
+    </div>
+  </div>
+  <canvas class="world" aria-hidden="true"></canvas>
+  <div class="wrap horizon">
+    <p class="location">
+      <svg width="18" height="18" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1h6v1h2v2h1v5h-2v2H9v2H8v2H6v-2H5v-2H3V9H1V4h1V2h2Zm1 4v3h4V5Z"/></svg>
+      California<span id="local-time"></span>
+    </p>
+    <p class="drag-hint">
+      <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9h20M7 4 2 9l5 5m10-10 5 5-5 5"/></svg>
+      <span class="with-keys">Type something, or drag to rotate</span><span class="with-touch">Tap the keys, or drag to rotate</span>
+    </p>
+    <button class="motion" type="button" hidden aria-label="Pause animation" title="Pause animation">
+        <svg class="pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10m6-10v10"/></svg>
+        <svg class="play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11L13 8Z"/></svg>
+    </button>
+  </div>
+  <div class="glass" aria-hidden="true"></div>
+</div>
+</div>
+<section id="work" class="screen" aria-labelledby="studio-title">
+  <svg class="icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="studio-pom" viewBox="0 0 24 24">
+        <path fill="#261936" d="M9 1h5v3h6v3h2v2h2v10h-2v2h-3v2H5v-2H2v-2H0V9h2V7h2V4h5Z"/>
+        <path fill="#ce3452" d="M5 7h14v2h2v2h1v7h-2v2h-3v1H7v-1H4v-2H2v-8h3Z"/>
+        <path fill="#ff664f" d="M5 7h13v2h2v7h-2v2h-2v1H6v-1H4v-2H2v-6h3Z"/>
+        <path fill="#ff9572" d="M5 7h11v1H8v2H5v4H2v-4h1V9h2Z"/>
+        <path fill="#51b681" d="M11 3h2v3h6v1h-2v1h-4v2h-2V8H7V7H5V6h6Z"/>
+        <path fill="#a1f795" d="M11 3h1v4H7V6h4Zm2 3h4v1h-4Z"/>
+        <path fill="#352038" d="M7 12h2v3H7Zm9 0h2v3h-2Zm-6 3h1v1h3v-1h1v2h-5Z"/>
+        <path fill="#ffb29e" d="M5 15h3v1H5Zm12 0h3v1h-3Z"/>
+        <path fill="#ffeed4" d="M5 9h2v2H5ZM4 11h1v1H4Z"/>
+      </symbol>
+      <symbol id="studio-sense" viewBox="0 0 24 24">
+        <path fill="#8259bf" d="M3 2h7v1h1v8H2V3h1Zm11 11h7v1h1v8h-9v-8h1Z"/>
+        <path fill="#c5adff" d="M3 2h7v1h1v5H2V3h1Zm11 11h7v1h1v5h-9v-5h1ZM3 13h7v1h1v5H2v-5h1Z"/>
+        <path fill="#8a77d1" d="M2 19h9v3H2Z"/>
+        <path fill="#fe96b6" d="M14 4h7v1h1v6h-9V5h1Z"/>
+        <path fill="#ffe7f9" d="M3 2h7v1H3Zm11 11h7v1h-7ZM3 13h7v1H3ZM14 4h7v1h-7Z"/>
+      </symbol>
+      <symbol id="studio-node" viewBox="0 0 24 24">
+        <path fill="none" stroke="#68dbe0" stroke-width="1.6" d="M4 16 8 5l12 4-4 10Z"/>
+        <path fill="#74d7ea" d="M6 2h4v1h1v4h-1v1H6V7H5V3h1ZM2 13h4v1h1v4H6v1H2v-1H1v-4h1Z"/>
+        <path fill="#8affcd" d="M18 6h4v1h1v4h-1v1h-4v-1h-1V7h1Zm-4 10h4v1h1v4h-1v1h-4v-1h-1v-4h1Z"/>
+        <path fill="#e5ffff" d="M6 3h2v2H6ZM2 14h2v2H2Zm16-7h2v2h-2Zm-4 10h2v2h-2Z"/>
+      </symbol>
+      <symbol id="studio-file" viewBox="0 0 24 24">
+        <path fill="#df8546" d="M1 5h9v2h12v1h1v12h-1v1H2v-1H1Z"/>
+        <path fill="#ffdbac" d="M3 8h18v10H3Z"/>
+        <path fill="#ffb856" d="M0 10h13V9h11v5h-1v4h-1v1H2v-1H1v-4H0Z"/>
+        <path fill="#fff3b5" d="M0 10h13v1H0Zm13-1h11v1H13Zm2 5h5v2h-5ZM1 4h9v1H1Z"/>
+      </symbol>
+      <symbol id="studio-exit" viewBox="0 0 20 20">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 16 16 4M5 4h11v11"/>
+      </symbol>
+    </defs>
+  </svg>
+<div class="bar" hidden>
+    <div class="wrap">
+      <b>GD<i>.</i></b>
+      <span class="bar-app"></span>
+      <button type="button" class="bar-timer"><span class="unseen">Open the PomBar demo, time left </span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-pom"/></svg><span>25:00</span></button>
+      <button type="button" class="bar-sound" role="switch" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M1 5h3l4-4v14l-4-4H1Z"/><path class="waves" fill="none" stroke="currentColor" stroke-width="1.6" d="M10.5 5.5a4 4 0 0 1 0 5M12.5 3a7.5 7.5 0 0 1 0 10"/><path class="mute" stroke="currentColor" stroke-width="1.6" d="m10.5 5.5 4.5 5m0-5-4.5 5"/></svg>Sound</button>
+    </div>
+  </div>
+  <div class="wrap studio">
+    <div class="studio-head">
+      <h2 id="studio-title">echobasedev</h2>
+      <p>My indie studio for apps, music and games.<br><span hidden>Pick an app and play with a mini demo.</span></p>
+    </div>
+    <div class="studio-content">
+      <div class="window" hidden role="group" aria-labelledby="demo-name">
+        <div class="window-title">
+          <button type="button" aria-label="Previous demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 12 2v12Z"/></svg></button>
+          <span id="demo-name"></span>
+          <button type="button" aria-label="Next demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 4 2v12Z"/></svg></button>
         </div>
-    </header>
+        <div class="window-view"></div>
+        <span class="unseen" role="status"></span>
+      </div>
+      <ul class="studio-apps" aria-label="Released apps">
+        <li>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-pom"/></svg>
+            <span><strong>PomBar</strong><span>A focus timer for the Mac menu bar.</span></span>
+          </div>
+          <a href="https://pombar.app/" aria-label="Visit PomBar website"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#studio-exit"/></svg></a>
+        </li>
+        <li>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-sense"/></svg>
+            <span><strong>SenseSoothe</strong><span>Eight pocket fidgets for iOS.</span></span>
+          </div>
+          <a href="https://sensesoothe.app/" aria-label="Visit SenseSoothe website"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#studio-exit"/></svg></a>
+        </li>
+        <li>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-node"/></svg>
+            <span><strong>node playground</strong><span>Play with physics and sound on iOS.</span></span>
+          </div>
+          <a href="https://node-playground.com/" aria-label="Visit node playground website"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#studio-exit"/></svg></a>
+        </li>
+        <li>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-file"/></svg>
+            <span><strong>FileAtom</strong><span>Inspect file metadata right on your iPhone.</span></span>
+          </div>
+          <a href="https://fileatom.app/" aria-label="Visit FileAtom website"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#studio-exit"/></svg></a>
+        </li>
+      </ul>
+    </div>
+    <div class="studio-more">
+      <a href="https://monosuite.app/">MonoSuite <span aria-hidden="true">↗</span></a>
+      <a href="https://experiments.georgedelair.com/">Experiments <span aria-hidden="true">↗</span></a>
+      <a href="https://www.youtube.com/@GeorgeDeLair">YouTube @GeorgeDeLair <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<div class="chin" aria-hidden="true">
+  <div class="wrap">
+    <span class="chin-badge"><img src="/assets/mark.svg" width="58" height="29" alt="" loading="lazy"></span>
+    <span class="chin-vents"></span>
+    <span class="chin-slot"><i></i></span>
+    <span class="chin-light"></span>
+  </div>
+</div>
+<section class="wrap section consulting" id="services" aria-labelledby="consulting-title">
+  <div class="summary">
+    <p class="label">Consulting</p>
+    <h2 id="consulting-title">A tech lead who<br>still writes code<span>.</span></h2>
+    <p>You’ll work directly with me. I can review a software proposal with you, connect the tools you already use, or build a dashboard around the way your team works.</p>
+    <a class="line-link" href="#contact">Talk through a problem <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <div class="questions">
+    <details name="consulting" open>
+      <summary>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 1h2v2h5v2h2v2h-2v2h-5v1h3v6h-3v3H9v-3H4v-2H2v-2h2v-2h5V9H6V3h3Zm-1 4v2h7V5Zm-3 7v2h7v-2Z" fill-rule="evenodd"/></svg>
+        What should we spend money on?
+      </summary>
+      <p>Before you sign another software contract, I’ll sit down with the people who’ll use it. We’ll compare the cost of buying, building, or making better use of what you already pay for.</p>
+    </details>
+    <details name="consulting">
+      <summary>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h11V1h2v2h2v2h2v1h-2v2h-2v2h-2V7H4v3H2Zm16 12H7v3H5v-2H3v-2H1v-1h2v-2h2v-2h2v3h9v-3h2Z"/></svg>
+        Why enter everything twice?
+      </summary>
+      <p>Say a new request comes in through your website. I can connect the form to your existing tools, route the work to the right person, and build an internal dashboard that flags anything still waiting for a reply. <a class="to-flow" href="#flow" hidden>Try it below ↓</a></p>
+    </details>
+    <details name="consulting">
+      <summary>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h6v2h2v5h2v10H3V8h2V3h2Zm0 3v4h6V4Zm2 7v4h2v-4Z"/></svg>
+        Can we use AI privately?
+      </summary>
+      <p>First we’ll decide what information can leave your systems. For a task like sorting internal documents, we can test a local model against a simpler set of rules and keep a person in charge of the final call.</p>
+    </details>
+    <details name="consulting">
+      <summary>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h16v7H2Zm2 2v3h6V4Zm10 0v2h2V4ZM2 11h16v7H2Zm2 2v3h6v-3Zm10 0v2h2v-2Z"/></svg>
+        Who keeps it all running?
+      </summary>
+      <p>I stay involved after launch. I maintain websites and infrastructure, check backups, document how the pieces fit together, and help your team when something breaks or the business changes.</p>
+    </details>
+  </div>
+</section>
+<section class="wrap flow" id="flow" aria-labelledby="flow-title" hidden>
+  <div class="flow-head">
+    <div>
+      <p class="label">Interactive demo</p>
+      <h2 id="flow-title">What happens after <span>“Send”?</span></h2>
+    </div>
+    <p>One bike shop, one busy inbox. Send a test request, then step behind the counter to review the reply.</p>
+  </div>
 
-    <main>
-        <h1 class="sr-only">George DeLair — Privacy-First Indie Developer</h1>
+  <div class="flow-grid" data-phase="ready">
+    <div class="shop">
+      <img src="/assets/images/bike-shop.svg" width="240" height="76" alt="The neighborhood bike shop" loading="lazy">
+      <form autocomplete="off">
+        <label>Customer name
+          <input name="customer" spellcheck="false" type="text" maxlength="28" required pattern=".*\S.*" title="Enter a sample name" value="Sam Rivera" autocomplete="off">
+        </label>
+        <label>What do you need?
+          <select name="need">
+            <option value="repair">My brakes squeak</option>
+            <option value="order">Is order #1048 ready?</option>
+            <option value="billing">Bill #312 looks wrong</option>
+          </select>
+        </label>
+        <button class="btn primary">Send test request
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 3h3v1h3v1h3v1h3v1h3v1h3v4h-3v1h-3v1h-3v1H7v1H4v1H1v-3h1v-3h8V9H2V6H1z"/></svg>
+        </button>
+      </form>
+      <div class="receipt" hidden>
+        <p class="flow-tag">Website request</p>
+        <h3 data-customer></h3>
+        <p data-question></p>
+        <button type="button" class="start-over">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 1h5v1h2v2h2v7h-2v2h-2v2H5v-2H3v-2H1V9h2v2h2v2h6v-2h2V5h-2V3H6v2h2v2H1V1h2v3h1V2h2z"/></svg>
+          Start over
+        </button>
+      </div>
+    </div>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container hero-content">
-                <p class="hero-eyebrow">Friendly Neighborhood Privacy-First Indie Dev</p>
-                <h2 class="hero-title">Building <strong>software</strong> that respects you</h2>
-                <p class="hero-subtitle">I make apps and tools that put your privacy, your data, and your attention first — no tracking, no bloat, no compromises.</p>
-            </div>
-        </section>
+    <div class="pipeline" tabindex="-1">
+      <h3 class="flow-tag">Automatic steps</h3>
+      <ol class="stops">
+        <li>
+          <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2zM4 4v4h12V4zm0 6v6h12v-6zM6 5h4v2H6zm0 7h4v2H6z" fill-rule="evenodd"/></svg></i>
+          <div><strong>Log the request</strong><span>Save the details once</span></div>
+        </li>
+        <li>
+          <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 4h11V1h2v2h2v2h2v1h-2v2h-2v2h-2V7H4v3H2Zm16 12H7v3H5v-2H3v-2H1v-1h2v-2h2v-2h2v3h9v-3h2Z"/></svg></i>
+          <div><strong>Assign an owner</strong><span>Match the request to a team</span></div>
+        </li>
+        <li>
+          <i aria-hidden="true"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2Zm0 4H3v6h2v2h6v-2h2V5h-2V3H5Zm8 8h3v2h2v2h1v2h-3v-2h-2v-2h-1Z"/></svg></i>
+          <div><strong>Check shop records</strong><span>Find the details for the reply</span></div>
+        </li>
+        <li>
+          <i aria-hidden="true"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 3h18v14H1Zm2 2v1l7 5 7-5V5Zm0 4v6h14V9l-7 5Z"/></svg></i>
+          <div><strong>Draft a reply</strong><span>Leave the final say to a person</span></div>
+        </li>
+      </ol>
+    </div>
 
-        <div class="container">
-            <!-- About -->
-            <section id="about" class="section">
-                <div class="section-grid">
-                    <span class="section-label">About</span>
-                    <div class="section-content animate-on-scroll">
-                        <div class="about-header">
-                            <img src="assets/images/george-delair.jpg" alt="George DeLair" class="about-image">
-                            <p class="about-intro">I'm an indie developer building privacy-first apps for iOS, macOS, and the web.</p>
-                        </div>
-                        <div class="about-body">
-                            <p>I believe software should work for the people using it — not harvest their data, hijack their attention, or sell them out to advertisers. Every app I ship is built with that in mind: local-first data, no creepy tracking, no accounts required unless they actually make sense.</p>
-                            <p>I also take on select client projects — websites, automations, and custom development — for teams that value clean code and straightforward systems.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Work -->
-            <section id="work" class="section">
-                <div class="section-grid">
-                    <span class="section-label">My Apps</span>
-                    <div class="section-content animate-on-scroll">
-                        <ul class="work-list">
-                            <li class="work-item">
-                                <a href="https://pombar.app/" class="work-link" target="_blank"
-                                    rel="noopener noreferrer">PomBar</a>
-                                <span class="work-meta">macOS</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="https://sensesoothe.app/" class="work-link" target="_blank"
-                                    rel="noopener noreferrer">SenseSoothe</a>
-                                <span class="work-meta">iOS App</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="https://node-playground.com/" class="work-link" target="_blank"
-                                    rel="noopener noreferrer">node playground</a>
-                                <span class="work-meta">iOS App</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="https://monosuite.app/" class="work-link" target="_blank"
-                                    rel="noopener noreferrer">MonoSuite</a>
-                                <span class="work-meta">Web App</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Client Work -->
-            <section class="section">
-                <div class="section-grid">
-                    <span class="section-label">Client Work</span>
-                    <div class="section-content animate-on-scroll">
-                        <ul class="work-list">
-                            <li class="work-item">
-                                <a href="https://dodgeridge.com/" class="work-link" target="_blank"
-                                    rel="noopener noreferrer">Dodge Ridge</a>
-                                <span class="work-meta">Website</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="https://wayfinancial.com/" class="work-link" target="_blank"
-                                    rel="noopener noreferrer">Way Financial</a>
-                                <span class="work-meta">Website</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Blog -->
-            <section id="blog" class="section">
-                <div class="section-grid">
-                    <span class="section-label">Blog</span>
-                    <div class="section-content animate-on-scroll">
-                        <ul class="work-list">
-                            <li class="work-item">
-                                <a href="/blog/node-playground-turns-1-1/" class="work-link">node playground turns 1.1!</a>
-                                <span class="work-meta">Feb 12, 2026</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="/blog/pombar/" class="work-link">PomBar is live on the Mac App Store</a>
-                                <span class="work-meta">Feb 10, 2026</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="/blog/sensesoothe/" class="work-link">SenseSoothe is live on the iOS App
-                                    Store</a>
-                                <span class="work-meta">Feb 3, 2026</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="/blog/monosuite/" class="work-link">MonoSuite: the thing became a little
-                                    suite</a>
-                                <span class="work-meta">Jan 19, 2026</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="/blog/monodraft/" class="work-link">MonoDraft - Minimal, distraction-free
-                                    browser writing</a>
-                                <span class="work-meta">Jan 13, 2026</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="/blog/welcome-to-georgedelair-com/" class="work-link">Welcome to
-                                    georgedelair.com</a>
-                                <span class="work-meta">Jan 11, 2026</span>
-                            </li>
-                            <li class="work-item">
-                                <a href="/blog/node-playground/" class="work-link">node playground</a>
-                                <span class="work-meta">Mar 31, 2025</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Services -->
-            <section id="services" class="section">
-                <div class="section-grid">
-                    <span class="section-label">Hire Me</span>
-                    <div class="section-content animate-on-scroll">
-                        <p class="about-intro" style="margin-bottom: 1.5rem;">I also take on select client projects. Here's what I can help with:</p>
-                        <div class="services-grid">
-                            <div class="service-card">
-                                <h3 class="service-name">Web Development</h3>
-                                <p class="service-desc">Fast, clean websites and custom web applications with a focus on
-                                    performance and usability.</p>
-                            </div>
-                            <div class="service-card">
-                                <h3 class="service-name">Automation & Integrations</h3>
-                                <p class="service-desc">CRM integrations, email workflows, and custom automations to
-                                    handle lead follow-up, routing, tagging, and reporting.</p>
-                            </div>
-                            <div class="service-card">
-                                <h3 class="service-name">Ongoing Support</h3>
-                                <p class="service-desc">Maintenance, improvements, and "keep it running" support so your
-                                    site stays healthy and current.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Contact -->
-            <section id="contact" class="section">
-                <div class="section-grid">
-                    <span class="section-label">Get in Touch</span>
-                    <div class="section-content animate-on-scroll">
-                        <p class="contact-intro">Want to work together, or just want to say hi? I'd love to hear from you.</p>
-
-                        <div class="contact-actions">
-                            <a href="/meet/" class="btn btn-primary">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                                </svg>
-                                Book a Call
-                            </a>
-                            <a href="mailto:hello@georgedelair.com" class="btn btn-secondary">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path
-                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                    </path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                </svg>
-                                Send an Email
-                            </a>
-                        </div>
-
-                        <div class="contact-social">
-                            <p class="social-label">Find me online</p>
-                            <div class="social-links">
-                                <a class="social-link" href="https://github.com/gdelair" target="_blank"
-                                    rel="noopener noreferrer" aria-label="GitHub">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                                    </svg>
-                                </a>
-                                <a class="social-link" href="https://www.linkedin.com/in/gdelair/" target="_blank"
-                                    rel="noopener noreferrer" aria-label="LinkedIn">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.48 1s2.5 1.12 2.5 2.5ZM.5 24h4V7.98h-4V24ZM8.5 7.98h3.83v2.19h.05c.53-1 1.83-2.19 3.77-2.19C20 7.98 22 10.2 22 14.78V24h-4v-8.09c0-1.93-.03-4.41-2.69-4.41-2.69 0-3.1 2.1-3.1 4.27V24h-4V7.98Z" />
-                                    </svg>
-                                </a>
-                                <a class="social-link" href="https://www.youtube.com/@GeorgeDeLair" target="_blank"
-                                    rel="noopener noreferrer" aria-label="YouTube">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M21.6 7.2a3 3 0 0 0-2.12-2.12C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.48.48A3 3 0 0 0 2.4 7.2 31.4 31.4 0 0 0 2 12s.12 3.2.4 4.8a3 3 0 0 0 2.12 2.12c1.68.48 7.48.48 7.48.48s5.8 0 7.48-.48a3 3 0 0 0 2.12-2.12c.28-1.6.4-4.8.4-4.8s-.12-3.2-.4-4.8ZM10 15V9l6 3-6 3Z" />
-                                    </svg>
-                                </a>
-                                <a class="social-link" href="https://www.instagram.com/georgedelair/" target="_blank"
-                                    rel="noopener noreferrer" aria-label="Instagram">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm6.25-2.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="footer">
-                <p class="footer-text">© 2026 George DeLair</p>
-                <p class="footer-tagline">Crafted with care in California</p>
-            </footer>
+    <div class="inbox">
+      <div class="inbox-bar">
+        <h3><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h14v4h1v4h1v6H1v-6h1V7h1zm2 2v3H4v3h4v2h4v-2h4V8h-1V5z" fill-rule="evenodd"/></svg>Shop inbox</h3>
+        <span class="signal">Waiting</span>
+      </div>
+      <div class="inbox-empty">
+        <svg class="pixel-mail" width="104" height="83" viewBox="0 0 52 42" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#8874c0" d="M0 18h2v2H0zm4-3h2v2H4zm40 9h2v2h-2zm6-6h2v2h-2zM13 1h2v2h-2z"/>
+          <path fill="#ffbb84" d="M43 4h2v3h3v2h-3v3h-2V9h-3V7h3zM5 25h2v2H5z"/>
+          <path fill="#51417e" d="M13 28h26v2h2v2h2v9H9v-9h2v-2h2z"/>
+          <path fill="#aaa1ec" d="M13 27h26v2h2v2h2v7h-2v2H11v-2H9v-7h2v-2h2z"/>
+          <path fill="#332e5d" d="M15 29h22v2h2v2h-8v2H21v-2H13v-2h2z"/>
+          <path fill="#ded8ff" d="M9 33h12v2H9zm22 0h12v2H31z"/>
+          <g class="letter">
+            <path fill="#a54944" d="M14 9h24v17H14z"/>
+            <path fill="#ff976d" d="M14 8h24v16H14z"/>
+            <path fill="#ffd59b" d="M14 22h2v-2h3v-2h3v-2h8v2h3v2h3v2h2v2H14z"/>
+            <path fill="#c0554a" d="M14 9h24v3h-2v2h-3v2h-3v2h-2v2h-4v-2h-2v-2h-3v-2h-3v-2h-2z"/>
+            <path fill="#fff0c9" d="M14 8h24v2h-2v2h-3v2h-3v2h-2v2h-4v-2h-2v-2h-3v-2h-3v-2h-2z"/>
+          </g>
+        </svg>
+        <h4>Ready for a request</h4>
+        <p>The team will see who needs help, who’s handling it, and when to follow up.</p>
+      </div>
+      <div class="inbox-review" tabindex="-1" role="group" aria-label="Shop reply for review" hidden>
+        <div class="assignment">
+          <p></p>
+          <button type="button" class="start-over">Start over</button>
         </div>
-    </main>
+        <p class="review-context"></p>
+        <p class="shop-record"></p>
+        <label for="draft">Review or edit the reply</label>
+        <textarea id="draft" rows="4" maxlength="360" autocomplete="off" spellcheck="false"></textarea>
+        <p class="nudge" hidden></p>
+        <div class="review-actions">
+          <button type="button" class="btn primary approve">Approve reply</button>
+          <button type="button" class="skip-ahead" title="See what happens if nobody replies">Skip 2 days</button>
+        </div>
+      </div>
+      <div class="inbox-done" hidden>
+        <h4 tabindex="-1"></h4>
+        <blockquote></blockquote>
+        <p class="resolution"></p>
+        <button class="start-over" type="button">Try another request <span aria-hidden="true">↻</span></button>
+      </div>
+    </div>
+  </div>
 
-    <script>
-        // Scroll animation observer
-        const animatedElements = document.querySelectorAll('.animate-on-scroll');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        animatedElements.forEach(el => observer.observe(el));
-    </script>
+  <div class="flow-foot">
+    <p><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 1h6v2h2v3h1v9H2V6h1V3h2zm0 2v3h6V3zm2 6v3h2V9z"/></svg>Simulation only. Nothing is sent or saved.</p>
+    <a class="line-link" href="#contact">Talk about your workflow <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <p class="unseen" role="status" aria-atomic="true"></p>
+</section>
+<section id="about" class="wrap section about" aria-labelledby="about-title">
+  <figure class="portrait">
+    <div class="photo"><img src="/assets/images/george-delair.jpg" loading="lazy" width="612" height="612" alt="George DeLair in a baseball cap"></div>
+    <figcaption>George DeLair <span>California, USA</span></figcaption>
+  </figure>
+  <div>
+    <p class="label">About me</p>
+    <h2 id="about-title">Your Friendly Neighborhood Privacy First Indie Dev<span>.</span></h2>
+    <p>I’ve worked independently as a web developer and automation consultant since 2012. These days I’m also a Technology Manager. I still like sitting next to someone while they walk me through the one part of their job that drives them nuts.</p>
+    <p>Sometimes I’m that someone. I built PomBar because I wanted a countdown in my Mac’s menu bar. That’s it. No account, no subscription, no productivity dashboard.</p>
+    <div class="inline-links">
+      <a class="line-link" href="https://www.youtube.com/@GeorgeDeLair">YouTube <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="line-link" href="https://github.com/gdelair">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="line-link" href="https://www.linkedin.com/in/gdelair/">LinkedIn <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </div>
+</section>
+<section id="blog" class="wrap section writing" aria-labelledby="notes-title">
+  <div>
+    <p class="label">Writing</p>
+    <h2 id="notes-title">Workbench notes<span>.</span></h2>
+    <a href="/blog/" class="line-link">All notes <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <div class="notes">
+    <a href="/blog/node-playground-turns-1-1/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-node"/></svg>node playground turns 1.1! <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="/blog/pombar/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-pom"/></svg>PomBar is live in the Mac App Store <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="/blog/sensesoothe/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#studio-sense"/></svg>SenseSoothe is live on the iOS App Store <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contact-title" data-mail>
+  <div class="mail" aria-hidden="true"><canvas></canvas></div>
+  <div class="wrap">
+    <p class="label">Get in touch</p>
+    <h2 id="contact-title">What’s slowing<br>your team down<span>?</span></h2>
+    <p>Start with the part you wish worked better. I’ll help you figure out where to go from there.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iFbI6UM0nU2qZokmnBMazsrSpgGiCE6PlN_uq6vehunoB4WBMa4_PDQE34lipCz9tJa-I3G6H?gv=true" rel="noopener noreferrer">Find a time <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="email" href="mailto:hello@georgedelair.com">hello@georgedelair.com</a>
+    </div>
+    <p class="note">Booking opens in Google Calendar.</p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="/" aria-label="George DeLair home"><img src="/assets/mark.svg" width="42" height="21" alt=""></a>
+    <small>© 2027 George DeLair</small>
+    <nav aria-label="More links">
+      <a href="https://github.com/gdelair">GitHub</a>
+      <a href="https://www.linkedin.com/in/gdelair/">LinkedIn</a>
+      <a href="https://www.youtube.com/@GeorgeDeLair">YouTube</a>
+      <a href="https://www.instagram.com/georgedelair/">Instagram</a>
+    </nav>
+    <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
 </body>
-
 </html>

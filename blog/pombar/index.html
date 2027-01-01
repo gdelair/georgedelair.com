@@ -48,48 +48,36 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="../../styles.css" />
+    <script src="/theme.js"></script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FT2CND9M50"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-FT2CND9M50');
-    </script>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0b0b20">
+    <script src="/nav.js" defer></script>
 </head>
 
-<body>
-    <!-- Masthead -->
-    <header class="masthead">
-        <div class="container masthead-inner">
-            <a class="brand" href="/">George DeLair</a>
-
-            <nav class="nav" aria-label="Primary navigation">
-                <a href="/" class="nav-link">Home</a>
-                <a href="/#about" class="nav-link">About</a>
-                <a href="/#work" class="nav-link">Work</a>
-                <a href="/blog/" class="nav-link">Blog</a>
-                <a href="/#contact" class="nav-link">Contact</a>
-                <a href="https://experiments.georgedelair.com/" class="nav-link-subtle" target="_blank"
-                    rel="noopener noreferrer">Experiments</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
+<body id="top" class="subpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="George DeLair home"><img src="/assets/mark.svg" width="58" height="29" alt=""></a>
+    <nav class="main-nav" id="navigation" aria-label="Main">
+      <a href="/#services">Consulting</a>
+      <a href="/#work">Indie apps</a>
+      <a href="/#about">About</a>
+      <a href="/blog/">Notes</a>
+    </nav>
+    <a class="chat" href="/#contact">Let’s talk <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" hidden><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
         <!-- Post -->
         <article class="post">
             <header class="post-header">
                 <h1 class="post-title">PomBar is live in the Mac App Store</h1>
                 <div class="post-meta">
-                    <time class="post-date">February 10, 2026</time>
+                    <time class="post-date" datetime="2026-02-10">February 10, 2026</time>
                     <span class="post-reading-time">3 min read</span>
                 </div>
             </header>
@@ -159,13 +147,19 @@
                 <a href="/blog/" class="post-nav-link">&larr; Back to blog</a>
             </nav>
         </article>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <p class="footer-text">© 2026 George DeLair</p>
-            <p class="footer-tagline">Crafted with care in California</p>
-        </footer>
-    </main>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="/" aria-label="George DeLair home"><img src="/assets/mark.svg" width="42" height="21" alt=""></a>
+    <small>© 2027 George DeLair</small>
+    <nav aria-label="More links">
+      <a href="https://github.com/gdelair">GitHub</a>
+      <a href="https://www.linkedin.com/in/gdelair/">LinkedIn</a>
+      <a href="https://www.youtube.com/@GeorgeDeLair">YouTube</a>
+      <a href="https://www.instagram.com/georgedelair/">Instagram</a>
+    </nav>
+    <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
 </body>
-
 </html>

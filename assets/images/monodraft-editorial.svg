@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">MonoDraft</title>
+  <desc id="desc">An open writing window against a violet mountain sky.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#10112b"/><stop offset=".56" stop-color="#4b356a"/><stop offset=".86" stop-color="#fe946c"/>
+    </linearGradient>
+    <path id="star" d="M-2-8h4v6h6v4H2v6h-4V2h-6v-4h6Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v630H0z"/>
+  <g fill="#ffddd6">
+    <use href="#star" x="140" y="80"/><use href="#star" x="1142" y="114"/><use href="#star" x="564" y="360"/>
+    <path d="M590 48h4v4h-4zM62 357h5v5h-5zM465 123h6v6h-6zM368 34h4v4h-4zM882 67h6v6h-6zM1153 343h5v5h-5zM370 380h4v4h-4z"/>
+  </g>
+  <path fill="#54275b" d="M0 416h70v13h49v17h32v16h49v18h60v14h88v-20h54v-14h47v-14h59v-18h54v-18h49v-22h53v-14h56v24h75v20h46v16h49v14h61v21h56v-14h72v-19h85v-20h56v214H0Z"/>
+  <path fill="#18152e" d="M0 456h44v16h62v16h48v12h60v13h49v19h42v10h60v18h102v-14h78v-14h85v-22h53v-14h93v-22h56v-12h87v-18h36v-20h83v-16h58v-10h45v-21h59v253H0Z"/>
+  <text x="82" y="252" font-family="system-ui,sans-serif" font-weight="700" fill="#fff7e9" font-size="96" letter-spacing="-6">MonoDraft<tspan fill="#ff996d">.</tspan></text>
+  <text x="89" y="314" font-family="system-ui,sans-serif" font-size="32" fill="#fff7e9">A quiet place to write.</text>
+  <g transform="translate(666 116)">
+    <rect x="10" y="12" width="413" height="390" rx="15" fill="#241c3c"/>
+    <rect width="413" height="390" rx="15" fill="#fff7e9"/>
+    <path d="M0 15Q0 0 15 0h383q15 0 15 15v32H0Z" fill="#c3b2ec"/>
+    <path fill="#312a4b" d="M20 17h13v13H20zm25 0h13v13H45zm25 0h13v13H70z"/>
+    <path stroke="#433d62" stroke-width="13" d="M48 104h130"/>
+    <path stroke="#a6a0b3" stroke-width="8" d="M48 158h283M48 189h316M48 220h238M48 251h285M48 282h108"/>
+    <path stroke="#ca4c46" stroke-width="5" d="M170 268v29"/>
+  </g>
+</svg>
