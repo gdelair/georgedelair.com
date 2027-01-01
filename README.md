@@ -37,7 +37,7 @@ npm install
 npm run build
 ```
 
-`runner.js` holds the rules of the game on the 404 page, including its speed and length, and `arcade.js` holds its pixel art and messages. `terminal.js` holds the startup text and the words the computer understands: HELP, HI, APPS, WORK, DEMO, CALL, DAY and NIGHT. What visitors type is not stored or sent.
+`tube.js` makes the screen look like an old television: its curve, glow, scanlines and static. The `kinds` list there sets how strong and long each burst of static is. Bursts stop when the computer is paused or the visitor prefers reduced motion. `runner.js` holds the rules of the game on the 404 page, including its speed and length, and `arcade.js` holds its pixel art and messages. `terminal.js` holds the startup text and the words the computer understands: HELP, HI, APPS, WORK, DEMO, CALL, DAY and NIGHT. What visitors type is not stored or sent.
 
 Commit the rebuilt bundle alongside the source. The Three.js license is in `assets/three-LICENSE.txt`. When changing the model, camera or composition, also update the CSS fallback link over the screen, the social preview, and the six WebP renders. For the renders, run `npx esbuild posters.js --bundle --format=esm --outfile=../assets/posters.js` in `_computer`, open the local preview, and paste this in the browser console:
 

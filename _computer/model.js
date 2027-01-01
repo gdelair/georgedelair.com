@@ -67,7 +67,7 @@ function profile(parent,material,loops) {
 function batch(group) {
   const groups = new Map();
   for(const part of [...group.children]) {
-    if(!part.isMesh || part.material.transparent || part.material.map) continue;
+    if(!part.isMesh || part.material.transparent || part.material.map || part.userData.apart) continue;
     part.updateMatrix();
     const g = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry;
     if(g.getAttribute('color')) continue;
@@ -106,7 +106,7 @@ function badge(c,w,h) {
   c.fillStyle='#fc562d';c.fillRect(22,9,2,2);
 }
 
-export function workstation(scene,display) {
+export function workstation(scene,picture) {
   const rig = new T.Group();
   scene.add(rig);
   const shell = new T.Group();
@@ -162,7 +162,9 @@ export function workstation(scene,display) {
     pos.setXYZ(i,x,y,z);
   }
   tube.computeVertexNormals();
-  const screen=mesh(shell,tube,new T.MeshBasicMaterial({map:display}),0,.304,1.08);
+  const screen=mesh(shell,tube,picture,0,.304,1.08);
+  // The camera aims at the screen, so it can't be merged into the case.
+  screen.userData.apart=true;
   box(shell,inset,0,.304,1.02,2.69,2.02,.1,.04);
 
   // Signature badge, drive slot, recessed seams and small power light.

@@ -27,7 +27,7 @@ export function build(canvas) {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(lens, ratio, .1, 80);
   const display = makeDisplay();
-  const { rig, screen, caps, typing } = workstation(scene, display.map);
+  const { rig, screen, caps, typing } = workstation(scene, display.material);
 
   function finish(shader) {
     shader.fragmentShader = shader.fragmentShader.replace('#include <dithering_fragment>', `
@@ -86,7 +86,8 @@ export function build(canvas) {
 
   // `frame` is the rectangle the computer occupies inside the canvas. `view` is
   // the part of the canvas on screen. `zoom` flies from that framing to the glass.
-  function render({ angle = .49, tilt = 0, night = 0, zoom = 0, picture }, frame, view) {
+  // `signal` bends and breaks up the picture (tube.js).
+  function render({ angle = .49, tilt = 0, night = 0, zoom = 0, picture, signal }, frame, view) {
     const z = zoom * zoom * (3 - 2 * zoom);
     rig.rotation.y = angle * (1 - clamp(z * 1.25));
     rig.updateMatrixWorld(true);
@@ -97,6 +98,7 @@ export function build(canvas) {
       display.draw(picture, night > .5);
       cache = key;
     }
+    display.tune(signal);
 
     center.set(0, 0, .13);
     screen.localToWorld(center);

@@ -2,6 +2,7 @@ import { build } from './engine.js';
 import { makeTerminal } from './terminal.js';
 import { makeRunner } from './runner.js';
 import { printable } from './font.js';
+import { makeSignal } from './tube.js';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,9 +59,10 @@ export function mount(stage, { setCinema }) {
 
   const state = { angle: .49, tilt: 0, night: isNight() ? 1 : 0, zoom: 0, picture: { mode: 'off' } };
   let view = 28, aimX = 0, aimY = 0, progress = 0;
-  let paused = reduced.matches, unavailable = false, blink = false, blinkAt = 0, active = false, dragging;
+  let paused = reduced.matches, unavailable = false, blink = false, blinkAt = 0, hiccupAt = 0, on = false, active = false, dragging;
   let box = { x: 0, y: 0, width: 1, height: 1 }, port = { ...box };
 
+  const signal = makeSignal(() => paused || reduced.matches);
   const terminal = makeTerminal(command => {
     if (command === 'DAY' || command === 'NIGHT') window.setTheme(command.toLowerCase());
     const demo = document.querySelector('#flow')?.hidden === false ? '#flow' : '#services';
@@ -77,21 +79,32 @@ export function mount(stage, { setCinema }) {
     sync();
   });
 
+  const entering = () => clamp((state.zoom - .2) / .62, 0, 1);
+
   function screenPicture(now, still) {
-    const enter = Math.round(clamp((state.zoom - .2) / .62, 0, 1) * 50) / 50;
-    if (enter > 0) {
+    if (state.zoom > .2) {
+      const enter = entering();
       const text = '> OPEN APPS';
-      return { mode: 'lines', rows: [text.slice(0, 2 + Math.round(clamp(enter * 2.4, 0, 1) * 9))], cursor: true, enter };
+      return { mode: 'lines', rows: [text.slice(0, 2 + Math.round(clamp(enter * 2.4, 0, 1) * 9))], cursor: true };
     }
     const [picture, next] = terminal.view(now);
     if (next !== undefined) later(Math.max(0, next));
-    if (picture) return picture;
+    if (picture) {
+      // The set settles down once it has warmed up.
+      if (!on && picture.mode === 'lines') { on = true; signal.kick('on', now); }
+      return picture;
+    }
     if (!still) {
       if (now >= blinkAt) {
         blink = !blink;
         blinkAt = now + (blink ? 130 : 3500 + Math.random() * 3200);
       }
-      later(blinkAt - now);
+      // Now and then the reception wobbles.
+      if (now >= hiccupAt) {
+        if (hiccupAt) signal.kick('tick', now);
+        hiccupAt = now + 7000 + Math.random() * 8000;
+      }
+      later(Math.min(blinkAt, hiccupAt) - now);
     }
     return {
       mode: 'face', active, blink: blink && !still,
@@ -114,6 +127,13 @@ export function mount(stage, { setCinema }) {
     state.night += (night - state.night) * (reduced.matches ? 1 : 1 - Math.exp(-step / 190));
     if (Math.abs(night - state.night) < .004) state.night = night;
     state.picture = screenPicture(now, paused);
+    state.signal = signal.read(now);
+    const enter = state.signal.enter = entering();
+    if (enter) {
+      // Static ripples past on the way through the glass. Scrolling drives it.
+      state.signal.burst = Math.max(state.signal.burst, .55 * Math.sin(Math.PI * clamp(enter / .75, 0, 1)) ** 2);
+      state.signal.seed = Math.floor(enter * 60) * .618 % 1;
+    }
 
     const typing = scene.settle(1 - Math.exp(-step / 26));
     const [x, y] = scene.render(state, box, port);
@@ -125,7 +145,7 @@ export function mount(stage, { setCinema }) {
     stage.classList.toggle('flying', state.zoom >= .2);
 
     const unsettled = Math.abs(state.angle - angle) + Math.abs(state.tilt - tilt) > .002 ||
-      state.zoom !== progress || state.night !== night || typing;
+      state.zoom !== progress || state.night !== night || typing || signal.busy;
     if (unsettled) wake();
   }
 
@@ -209,7 +229,7 @@ export function mount(stage, { setCinema }) {
   function press(key) {
     key.held = true;
     const now = performance.now();
-    if (key.code === 'Enter') terminal.enter(now);
+    if (key.code === 'Enter') { if (terminal.writing) signal.kick('tick', now); terminal.enter(now); }
     else if (key.code === 'Backspace') terminal.erase(now);
     else if (key.code === 'Escape') terminal.clear();
     else if (key.code === 'Space') terminal.writing && terminal.type(' ', now);
@@ -270,7 +290,7 @@ export function mount(stage, { setCinema }) {
     if (paused) terminal.skip();
     sync();
   });
-  addEventListener('themechange', wake);
+  addEventListener('themechange', () => { signal.kick('tick'); wake(); });
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('resize', measure);
   new ResizeObserver(measure).observe(container);
@@ -294,9 +314,10 @@ export function mountMail(container) {
   const triggers = area.querySelectorAll('.actions a');
   const scene = build(canvas);
   const state = { angle: -.52, tilt: 0, night: isNight() ? 1 : 0, picture: { mode: 'mail' } };
+  const signal = makeSignal(() => reduced.matches);
   let aimX = 0, aimY = 0, open = 0, wanted = 0, box;
 
-  const { wake } = loop(canvas, (step) => {
+  const { wake } = loop(canvas, (step, now) => {
     const still = reduced.matches, ease = still ? 1 : 1 - Math.exp(-step / 110);
     const night = isNight() ? 1 : 0;
     const angle = -.52 + (still ? 0 : aimX * .16 + wanted * .1), tilt = still ? 0 : aimY * .4;
@@ -306,9 +327,14 @@ export function mountMail(container) {
     if (Math.abs(night - state.night) < .004) state.night = night;
     open = still ? wanted : clamp(open + Math.sign(wanted - open) * step / 420, 0, 1);
     state.picture = { mode: 'mail', open: Math.round(open * 24) / 24 };
+    state.signal = signal.read(now);
     scene.render(state, box, box);
-    if (Math.abs(angle - state.angle) + Math.abs(tilt - state.tilt) > .002 || state.night !== night || open !== wanted) wake();
-  }, ({ lost }) => container.classList.toggle('live', !lost));
+    if (Math.abs(angle - state.angle) + Math.abs(tilt - state.tilt) > .002 || state.night !== night || open !== wanted || signal.busy) wake();
+  }, ({ lost, visible }) => {
+    container.classList.toggle('live', !lost);
+    // The picture settles each time the computer scrolls into view.
+    if (visible) signal.kick('on');
+  });
 
   function measure() {
     const width = container.clientWidth, height = container.clientHeight;
@@ -321,7 +347,9 @@ export function mountMail(container) {
   for (const trigger of triggers) {
     for (const name of ['pointerenter', 'focus', 'pointerleave', 'blur']) {
       trigger.addEventListener(name, () => {
-        wanted = [...triggers].some(item => item.matches(':hover,:focus-visible')) ? 1 : 0;
+        const now = [...triggers].some(item => item.matches(':hover,:focus-visible')) ? 1 : 0;
+        if (now > wanted) signal.kick('tick');
+        wanted = now;
         wake();
       });
     }
@@ -333,7 +361,7 @@ export function mountMail(container) {
     aimY = clamp((event.clientY - b.top - b.height / 2) / b.height, -1, 1);
     wake();
   }, { passive: true });
-  addEventListener('themechange', wake);
+  addEventListener('themechange', () => { signal.kick('tick'); wake(); });
   new ResizeObserver(measure).observe(container);
   measure();
 }
@@ -350,7 +378,8 @@ export function mountLost(stage, { onChange }) {
   const space = scene.keys.find(key => key.code === 'Space');
   const touch = matchMedia('(pointer: coarse)');
   const state = { angle: .3, tilt: 0, night: isNight() ? 1 : 0, zoom: 0, picture: { mode: 'off' } };
-  let aimX = 0, aimY = 0, phase = game.phase, spaced = false, box;
+  const signal = makeSignal(() => reduced.matches);
+  let aimX = 0, aimY = 0, phase = game.phase, spaced = false, on = false, box;
 
   // First, the computer looks for the address that was asked for.
   let address = location.pathname;
@@ -371,6 +400,7 @@ export function mountLost(stage, { onChange }) {
     if (age < 0) { later(-age); return { mode: 'off' }; }
     if (age < 260) { later(0); return { mode: 'spark', at: Math.round(age / 20) / 13 }; }
     if (age < searched) {
+      if (!on) { on = true; signal.kick('on', now); }
       later(60);
       return { mode: 'lines', rows: search.slice(0, shownAt.filter(at => age >= at).length), cursor: true };
     }
@@ -380,6 +410,7 @@ export function mountLost(stage, { onChange }) {
   function draw(step, now) {
     game.advance(step / 1000);
     if (phase !== game.phase) {
+      signal.kick(game.phase === 'caught' ? 'hit' : 'tick', now);
       phase = game.phase;
       stage.classList.add('close-up');
       stage.classList.toggle('playing', phase === 'run');
@@ -397,10 +428,11 @@ export function mountLost(stage, { onChange }) {
     state.night += (night - state.night) * (still ? 1 : 1 - Math.exp(-step / 190));
     if (Math.abs(night - state.night) < .004) state.night = night;
     state.picture = screenPicture(now);
+    state.signal = signal.read(now);
     const typing = scene.settle(1 - Math.exp(-step / 26));
     scene.render(state, box, box);
     // Keep the clock going after a finish, for the walk home and the retry delay.
-    if (phase === 'run' || (playing && game.sinceChange < 2.4) || typing || state.zoom !== zoom ||
+    if (phase === 'run' || (playing && game.sinceChange < 2.4) || typing || signal.busy || state.zoom !== zoom ||
         state.night !== night || Math.abs(state.angle - angle) + Math.abs(state.tilt - tilt) > .002) wake();
   }
 
@@ -452,7 +484,7 @@ export function mountLost(stage, { onChange }) {
     scene.render(state, box, box);
     wake();
   }
-  addEventListener('themechange', wake);
+  addEventListener('themechange', () => { signal.kick('tick'); wake(); });
   addEventListener('resize', measure);
   new ResizeObserver(measure).observe(container);
   document.fonts?.ready.then(measure);

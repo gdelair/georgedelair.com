@@ -1,6 +1,7 @@
-import { CanvasTexture, SRGBColorSpace } from 'three';
+import { CanvasTexture } from 'three';
 import { write } from './font.js';
 import { run } from './arcade.js';
+import { makeTube } from './tube.js';
 
 // Matches --screen in studio.css so the camera can land inside the page.
 const phosphor = '#141127';
@@ -11,7 +12,6 @@ export function makeDisplay() {
   panel.height = 480;
   const c = panel.getContext('2d');
   const map = new CanvasTexture(panel);
-  map.colorSpace = SRGBColorSpace;
   map.anisotropy = 4;
 
   function shine(x, y, r, color) {
@@ -113,35 +113,8 @@ export function makeDisplay() {
       c.fillRect(320 - 300 * wide, 240 - 2 - 215 * tall, 600 * wide, 4 + 430 * tall);
     }
     c.restore();
-
-    const vignette = c.createRadialGradient(320, 240, 160, 320, 240, 360);
-    vignette.addColorStop(0, 'transparent');
-    vignette.addColorStop(1, '#05040fab');
-    c.fillStyle = vignette;
-    c.fillRect(0, 0, 640, 480);
-    c.fillStyle = '#02031138';
-    for (let y = 0; y < 480; y += 4) c.fillRect(0, y, 640, 1.3);
-
-    const enter = view.enter || 0;
-    c.globalAlpha = 1 - enter;
-    const glare = c.createLinearGradient(0, 0, 0, 230);
-    glare.addColorStop(0, '#bbbfff40');
-    glare.addColorStop(.56, '#f8f4ff09');
-    glare.addColorStop(1, '#929bfd00');
-    c.fillStyle = glare;
-    c.beginPath(); c.roundRect(18, 17, 604, 208, 46); c.fill();
-    c.fillStyle = '#eedfff13';
-    c.beginPath(); c.moveTo(19, 64); c.quadraticCurveTo(21, 19, 69, 19); c.lineTo(326, 19);
-    c.quadraticCurveTo(195, 75, 19, 357); c.fill();
-    if (enter) {
-      // Cover the text just as the studio starts to fade in over it.
-      c.globalAlpha = Math.min(1, Math.max(0, (enter - .6) * 4.5));
-      c.fillStyle = phosphor;
-      c.fillRect(0, 0, 640, 480);
-    }
-    c.globalAlpha = 1;
     map.needsUpdate = true;
   }
   draw();
-  return { map, draw };
+  return { draw, ...makeTube(map, phosphor) };
 }
